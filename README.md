@@ -1,7 +1,5 @@
 # Session 5 Exercise: Causation vs. Correlation
 
-**Course:** Data Science and Econometrics for International Business — Spring 2026
-
 **Institution:** Europa-Universität Flensburg
 
 **Session date:** Thursday, 21 May 2026
