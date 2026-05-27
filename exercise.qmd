@@ -2,7 +2,7 @@
 title: "Session 5 Exercise: Causation vs. Correlation"
 subtitle: "Quantitative Data Science · Europa-Universität Flensburg"
 author: "Your name here"
-date: "2026-05-21"
+date: "2026-05-28"
 format:
   html:
     toc: true
@@ -35,6 +35,7 @@ library(tidyverse)
 library(broom)
 library(modelsummary)
 library(patchwork)
+library(dagitty)
 
 raw <- read_csv("data/morg-2014-emp.csv", show_col_types = FALSE)
 
@@ -142,6 +143,28 @@ d. The coefficient is biased upward because we are over-controlling
 
 *Your answer:*
 
+**3d.** Translate your causal reasoning into a `dagitty` DAG and ask R what to control for.
+
+Complete the DAG specification below using the arrows you described in Tasks 3a and 3b. Use at minimum three nodes: `Gender`, `Occupation`, and `Wage`.
+
+```{r}
+#| eval: false
+wage_dag <- dagitty("dag {
+  # add your arrows here, e.g.:
+  # Gender -> Wage
+  # Gender -> Occupation
+  # Occupation -> Wage
+}")
+
+# Q1: What adjustment set does the DAG imply for the total effect of Gender on Wage?
+adjustmentSets(wage_dag, exposure = "Gender", outcome = "Wage")
+
+# Q2: What adjustment set does it imply for the causal effect of Occupation on Wage?
+adjustmentSets(wage_dag, exposure = "Occupation", outcome = "Wage")
+```
+
+*Your answer:* What does R return for each query? Does the result match your verbal answer to Task 3a? Explain in 2–3 sentences why the adjustment set differs between Q1 and Q2 even though the DAG is the same.
+
 ---
 
 # Task 4 — Analytical narrative {#task-4}
@@ -164,11 +187,11 @@ Here is a template to complete:
 
 ## The raw gap
 
-The raw gender wage gap in the 2014 CPS is `r FILL_IN`%. [Continue with 2–3 sentences describing what this means and what it does not mean.]
+The raw gender wage gap in the 2014 CPS is `FILL_IN`%. [Continue with 2–3 sentences describing what this means and what it does not mean.]
 
 ## Controlling for demographics
 
-Adding age and education to the model changes the estimated gap to `r FILL_IN`. [Explain what these controls are doing: are they confounders or mediators? What back-door paths are they closing?]
+Adding age and education to the model changes the estimated gap to `FILL_IN`. [Explain what these controls are doing: are they confounders or mediators? What back-door paths are they closing?]
 
 ## The occupation question
 

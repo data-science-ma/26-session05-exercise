@@ -2,7 +2,7 @@
 
 **Institution:** Europa-Universität Flensburg
 
-**Session date:** Thursday, 21 May 2026
+**Session date:** Thursday, 28 May 2026
 
 ---
 
@@ -39,6 +39,7 @@ Key variables used after cleaning:
 | `occ` | Occupation code (Census 2010, treated as factor) |
 
 Original source: Békés & Kézdi (2021), *Data Analysis for Business, Economics, and Policy*, Cambridge University Press.
+
 Full dataset documentation: <https://gabors-data-analysis.com/datasets/cps-earnings>
 
 ---

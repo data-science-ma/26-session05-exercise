@@ -30,5 +30,5 @@
 
   // Install the packages not already present in the base image.
   // Runs once when the Codespace is first created (not on every restart).
-  "postCreateCommand": "Rscript -e \"install.packages(c('modelsummary', 'broom', 'patchwork'), repos='https://cloud.r-project.org', Ncpus=2)\""
+  "postCreateCommand": "Rscript -e \"install.packages(c('modelsummary', 'broom', 'patchwork', 'dagitty'), repos='https://cloud.r-project.org', Ncpus=2)\""
 }
